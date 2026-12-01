@@ -1,14 +1,19 @@
 // ----- Experience years auto-calc -----
 (function () {
-  // 1. Config: Set your exact career start month and year
+  // 1. Config: Set your exact career start and Assimilate Technology's last working day
   const startMonth = 12; // December
   const startYear = 2023;
+  const endYear = 2026;
+  const endMonth = 8; // August
+  const endDay = 5;
 
-  // 2. Get current dates
+  // 2. Use the last working day as the calculation date after employment ends
   const now = new Date();
-  const currentYear = now.getFullYear();
+  const endDate = new Date(endYear, endMonth - 1, endDay);
+  const calculationDate = now > endDate ? endDate : now;
+  const currentYear = calculationDate.getFullYear();
   // JS months are 0-11 (Jan=0, Dec=11), so we add 1 to match real-world numbering
-  const currentMonth = now.getMonth() + 1;
+  const currentMonth = calculationDate.getMonth() + 1;
 
   // 3. Calculate total months elapsed
   const totalMonths = (currentYear - startYear) * 12 + (currentMonth - startMonth);
