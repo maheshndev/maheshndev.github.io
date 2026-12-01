@@ -28,6 +28,11 @@
     academic: 'graduation-cap'
   };
 
+  function latestYear(value) {
+    const years = String(value || '').match(/\b\d{4}\b/g);
+    return years ? Math.max(...years.map(Number)) : 0;
+  }
+
   // ============================================================
   // ExperienceSection
   // ============================================================
@@ -78,7 +83,9 @@
         const res = await fetch(this.src, { cache: 'no-store' });
         if (!res.ok) throw new Error(`Failed to load ${this.src}: ${res.status}`);
         const data = await res.json();
-        this.items = Array.isArray(data.experience) ? data.experience : [];
+        this.items = Array.isArray(data.experience)
+          ? data.experience.slice().sort((a, b) => latestYear(b.period || b.year) - latestYear(a.period || a.year))
+          : [];
         this.render();
       } catch (err) {
         console.warn('[ExperienceSection] Unable to load experience', err);

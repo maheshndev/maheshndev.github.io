@@ -239,7 +239,7 @@
       const box = el('div', 'sketch-border p-6 bg-slate-900 text-white relative shadow-2xl tilt-3d');
 
       if (data.live) {
-        const live = el('div', 'absolute -right-4 -top-4 w-12 h-12 bg-yellow-400 text-black flex items-center justify-center font-bold sketch-border rotate-12', data.live);
+        const live = el('div', 'absolute right-0 sm:-right-4 -top-4 w-12 h-12 bg-yellow-400 text-black flex items-center justify-center font-bold sketch-border rotate-12', data.live);
         box.appendChild(live);
       }
 
@@ -506,7 +506,9 @@
       box.appendChild(el('p', 'text-xs mb-4 opacity-90', cta.subtitle || ''));
 
       const mail = document.createElement('a');
-      mail.href = cta.email || '__CONTACT_EMAIL__';
+      mail.href = cta.email && !cta.email.includes('__')
+        ? cta.email
+        : 'mailto:maheshnarasale1@gmail.com';
       mail.className = 'bg-white text-blue-600 px-6 py-2 rounded-lg font-bold hover:bg-yellow-400 hover:text-black transition-colors inline-block';
       mail.textContent = cta.label || 'EMAIL ME @ MAHESH';
       box.appendChild(mail);

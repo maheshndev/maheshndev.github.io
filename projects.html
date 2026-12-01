@@ -46,18 +46,18 @@
       </div>
 
       <!-- Filters -->
-      <div id="project-filters" class="flex flex-wrap justify-center gap-3 mb-12 animate-fade-up" style="animation-delay: 200ms">
+      <div id="project-filters" class="relative z-10 flex flex-wrap justify-center gap-3 mb-12 animate-fade-up" style="animation-delay: 200ms">
         <button
-          class="px-5 py-2.5 rounded-full text-sm font-bold glass-card hover:border-accent-400 transition-all filter-btn btn-3d active"
+          class="px-5 py-2.5 rounded-full text-sm font-bold glass-card hover:border-accent-400 transition-all filter-btn active"
           data-filter="all">All Projects</button>
         <button
-          class="px-5 py-2.5 rounded-full text-sm font-bold glass-card hover:border-accent-400 transition-all filter-btn btn-3d"
+          class="px-5 py-2.5 rounded-full text-sm font-bold glass-card hover:border-accent-400 transition-all filter-btn"
           data-filter="erpnext">ERPNext / Frappe</button>
         <button
-          class="px-5 py-2.5 rounded-full text-sm font-bold glass-card hover:border-accent-400 transition-all filter-btn btn-3d"
+          class="px-5 py-2.5 rounded-full text-sm font-bold glass-card hover:border-accent-400 transition-all filter-btn"
           data-filter="fullstack">Full Stack</button>
         <button
-          class="px-5 py-2.5 rounded-full text-sm font-bold glass-card hover:border-accent-400 transition-all filter-btn btn-3d"
+          class="px-5 py-2.5 rounded-full text-sm font-bold glass-card hover:border-accent-400 transition-all filter-btn"
           data-filter="mobile">Mobile Apps</button>
       </div>
 
@@ -97,7 +97,7 @@
   <script src="js/components/footer.js"></script>
   <script src="js/includes.js"></script>
   <script defer src="js/components/projects.js"></script>
-  <script type="text/template" data-deps="defer-after-includes" src="js/projects.js"></script>
+  <script defer src="js/projects.js"></script>
   <script type="text/template" data-deps="defer-after-includes" src="js/contact.js"></script>
   <script src="js/reveal.js" defer></script>
   <script src="js/3d.js" defer></script>

@@ -245,7 +245,7 @@
         const h = Math.max(((d.value / max) * (baseY - topY)), 6);
         const x = i * slot + (slot - barW) / 2 + 6;
         const y = baseY - h;
-        const tilt = (i % 2 === 0 ? -1.5 : 1.5) + 'deg';
+        const tilt = i % 2 === 0 ? -1.5 : 1.5;
 
         const fill = svgNode('path', {
           d: barPath(x, y, barW, h, 8),

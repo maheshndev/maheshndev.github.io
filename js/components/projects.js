@@ -36,6 +36,11 @@
     orange: 'bg-orange-500/10 text-orange-600 dark:text-orange-300 border border-orange-500/20'
   };
 
+  function latestYear(value) {
+    const years = String(value || '').match(/\b\d{4}\b/g);
+    return years ? Math.max(...years.map(Number)) : 0;
+  }
+
   // ============================================================
   // ProjectsSection
   // ============================================================
@@ -97,7 +102,9 @@
         const res = await fetch(this.src, { cache: 'no-store' });
         if (!res.ok) throw new Error(`Failed to load ${this.src}: ${res.status}`);
         const data = await res.json();
-        this.projects = Array.isArray(data.projects) ? data.projects : [];
+        this.projects = Array.isArray(data.projects)
+          ? data.projects.slice().sort((a, b) => latestYear(b.date || b.year) - latestYear(a.date || a.year))
+          : [];
         this.render();
       } catch (err) {
         console.warn('[ProjectsSection] Unable to load projects', err);
@@ -196,17 +203,21 @@
       article.appendChild(descWrap);
 
       // 6) Action buttons (pinned to bottom for equal card height)
-      const actions = el('div', 'mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 flex gap-3');
-      const viewBtn = el('a', 'btn-premium', 'View Project');
-      viewBtn.setAttribute('href', project.viewUrl || '#');
-      viewBtn.setAttribute('target', '_blank');
-      actions.appendChild(viewBtn);
-
-      const demoBtn = el('a', 'btn-outline-premium', 'Live Demo');
-      demoBtn.setAttribute('href', project.demoUrl || '#');
-      demoBtn.setAttribute('target', '_blank');
-      actions.appendChild(demoBtn);
-      article.appendChild(actions);
+      const actions = [
+        { href: project.viewUrl, label: 'View Project', className: 'btn-premium' },
+        { href: project.demoUrl, label: 'Live Demo', className: 'btn-outline-premium' }
+      ].filter(action => action.href && action.href !== '#');
+      if (actions.length) {
+        const actionRow = el('div', 'mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-3');
+        actions.forEach(action => {
+          const link = el('a', action.className, action.label);
+          link.href = action.href;
+          link.target = '_blank';
+          link.rel = 'noopener';
+          actionRow.appendChild(link);
+        });
+        article.appendChild(actionRow);
+      }
 
       return article;
     }

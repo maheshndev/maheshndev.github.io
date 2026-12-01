@@ -26,8 +26,7 @@
       "icon": "academic",
       "points": [
         "Maintained backend logic for the KUULI platform using Python, Express.js, PostgreSQL, and MariaDB.",
-        "Developed custom Frappe modules and optimized database queries, reducing query response time and improving platform performance.",
-        "Recognized as Star Employee for delivering zero-defect bug fixes during the internship."
+        "Developed custom Frappe modules and optimized database queries, reducing query response time and improving platform performance."
       ]
     }
   ]

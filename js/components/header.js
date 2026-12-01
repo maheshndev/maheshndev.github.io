@@ -82,7 +82,7 @@
         ${ICONS.moon}
       </button>
 
-      <button id="mobile-menu-btn" class="site-header-menu-btn" aria-label="Menu">
+      <button id="mobile-menu-btn" class="site-header-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu" type="button">
         ${ICONS.menu}
       </button>
     </div>

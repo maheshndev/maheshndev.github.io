@@ -9,6 +9,13 @@
   let envVarsLoaded = null;
 
   async function loadEnv() {
+    const configInjected =
+      SUPABASE_URL.startsWith("http") &&
+      SUPABASE_ANON_KEY &&
+      SUPABASE_ANON_KEY.indexOf("__") === -1 &&
+      CONTACT_EMAIL.indexOf("__") === -1;
+    if (configInjected) return;
+
     try {
       const envResponse = await fetch("env.txt");
       if (!envResponse.ok) return;
@@ -72,6 +79,23 @@ function replaceContactPlaceholders(envVars) {
         '<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Sending...';
       status.classList.add("hidden");
 
+      const hasSupabaseConfig =
+        SUPABASE_URL.indexOf("__") === -1 &&
+        SUPABASE_ANON_KEY.indexOf("__") === -1 &&
+        SUPABASE_URL.startsWith("http");
+
+      if (!hasSupabaseConfig) {
+        const subject = encodeURIComponent(`Contact Form: Message from ${name}`);
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+        status.textContent = "Opening your email app to send this message.";
+        status.className = "text-sm mt-4 text-center text-blue-600 dark:text-blue-400 block font-medium";
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+        btn.disabled = false;
+        btn.innerHTML =
+          '<img class="i8 w-5 h-5" src="https://img.icons8.com/3d-fluency/96/paper-plane.png" alt="" loading="lazy"> Send Message';
+        return;
+      }
+
       try {
         const response = await fetch(`${SUPABASE_URL}/rest/v1/contacts`, {
           method: "POST",
@@ -122,7 +146,8 @@ function replaceContactPlaceholders(envVars) {
   // Fallback: derive email from a mailto link if placeholder wasn't replaced
   function inferEmail() {
     if (CONTACT_EMAIL && CONTACT_EMAIL.indexOf("__") === -1) return;
-    const emailLink = document.querySelector('a[href^="mailto:"]');
+    const emailLink = Array.from(document.querySelectorAll('a[href^="mailto:"]'))
+      .find((link) => !link.getAttribute("href").includes("__"));
     if (!emailLink) return;
     const extracted = emailLink.getAttribute("href").replace("mailto:", "").trim();
     if (extracted && extracted.indexOf("__") === -1) {
@@ -134,6 +159,9 @@ function replaceContactPlaceholders(envVars) {
   function watchForForm() {
     const tryInit = () => {
       inferEmail();
+      if (CONTACT_EMAIL && CONTACT_EMAIL.indexOf("__") === -1) {
+        replaceContactPlaceholders({ CONTACT_EMAIL });
+      }
       if (initForm()) return true;
       return false;
     };

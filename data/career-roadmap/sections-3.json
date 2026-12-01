@@ -28,18 +28,6 @@
         { "status": "done", "text": "Cut query response times" },
         { "status": "done", "text": "Improved overall platform performance" }
       ]
-    },
-    {
-      "badge": "STAR",
-      "badgeClass": "bg-slate-200 dark:bg-slate-700",
-      "title": "Star Employee",
-      "borderClass": "border-dashed",
-      "stickyNote": { "text": "Zero-defect fixes!", "position": "absolute -bottom-8 right-0 hidden xl:block -rotate-6", "size": "w-24" },
-      "items": [
-        { "status": "done", "text": "Recognized as Star Employee" },
-        { "status": "done", "text": "Delivered zero-defect bug fixes" },
-        { "status": "done", "text": "Converted to full-time role" }
-      ]
     }
   ]
 }

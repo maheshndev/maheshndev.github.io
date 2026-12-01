@@ -51,3 +51,6 @@
 .dark .skill-item.skill-pink, .dark .skill-badge.skill-pink { background-color: rgba(131, 24, 67, 0.4); color: #fbcfe8; border-color: rgba(131, 24, 67, 0.5); }
 .dark .skill-item.skill-cyan, .dark .skill-badge.skill-cyan { background-color: rgba(21, 94, 117, 0.4); color: #a5f3fc; border-color: rgba(21, 94, 117, 0.5); }
 .dark .skill-item.skill-lime, .dark .skill-badge.skill-lime { background-color: rgba(54, 83, 20, 0.4); color: #d9f99d; border-color: rgba(54, 83, 20, 0.5); }
+#hero {
+  overflow-x: clip;
+}

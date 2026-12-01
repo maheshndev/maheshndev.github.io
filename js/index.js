@@ -20,8 +20,9 @@
 
   // Guard clause: if the date is somehow set in the future
   if (totalMonths <= 0) {
-    const expEl = document.getElementById('experience-years');
-    if (expEl) expEl.textContent = '0 months';
+    document.querySelectorAll('.experience-years').forEach((expEl) => {
+      expEl.textContent = '0 months';
+    });
     return;
   }
 
@@ -41,9 +42,67 @@
   }
 
   // 6. Update the DOM
-  const expEl = document.getElementById('experience-years');
-  if (expEl) expEl.textContent = label;
+  document.querySelectorAll('.experience-years').forEach((expEl) => {
+    expEl.textContent = label;
+  });
 })();
+
+// ----- Recognition cards from site data -----
+async function loadRecognition() {
+  const container = document.getElementById('professional-recognition');
+  if (!container) return;
+
+  try {
+    const src = container.getAttribute('data-recognition-src');
+    const response = await fetch(src, { cache: 'no-store' });
+    if (!response.ok) throw new Error(`Recognition data request failed: ${response.status}`);
+    const data = await response.json();
+    if (!data || !Array.isArray(data.items)) throw new Error('Recognition data has an invalid format');
+
+    const fragment = document.createDocumentFragment();
+    data.items.forEach((item, index) => {
+      const card = document.createElement('article');
+      card.className = 'p-6 rounded-2xl glass-card border border-slate-200 dark:border-slate-800 card-hover tilt-3d gloss-edge group hover:shadow-glow-purple';
+      card.setAttribute('data-reveal', 'fade-up');
+      card.setAttribute('data-reveal-delay', String(index * 80));
+
+      const content = document.createElement('div');
+      content.className = 'flex items-center gap-4 mb-4';
+      const iconBox = document.createElement('div');
+      iconBox.className = `p-3 rounded-xl ${item.cardClass || 'bg-accent-500/10'} text-accent-600 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6`;
+      if (item.icon && item.icon.type === 'img' && item.icon.src) {
+        const icon = document.createElement('img');
+        icon.className = `i8 ${item.icon.class || 'w-6 h-6'}`;
+        icon.src = item.icon.src;
+        icon.alt = '';
+        icon.loading = 'lazy';
+        iconBox.appendChild(icon);
+      }
+
+      const text = document.createElement('div');
+      const title = document.createElement('div');
+      title.className = 'font-bold text-slate-900 dark:text-white line-clamp-1 transition-colors group-hover:text-accent-600';
+      title.textContent = item.title || '';
+      text.appendChild(title);
+      const meta = document.createElement('div');
+      meta.className = 'text-xs text-slate-500 font-medium';
+      meta.textContent = item.meta || '';
+      text.appendChild(meta);
+      content.appendChild(iconBox);
+      content.appendChild(text);
+      card.appendChild(content);
+      fragment.appendChild(card);
+    });
+
+    container.replaceChildren(fragment);
+  } catch (error) {
+    console.error('Could not load professional recognition data', error);
+    container.textContent = 'Professional recognition data is temporarily unavailable.';
+    container.className = 'text-sm text-slate-500';
+  }
+}
+
+loadRecognition();
 
 // ----- Fetch GitHub repos and render -----
 async function loadGitHubRepos() {

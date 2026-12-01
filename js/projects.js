@@ -1,22 +1,22 @@
-// Filtering — wired to the projects component once it has loaded data
+// Filtering — resolve the component when a filter is clicked, so this also
+// works when the JSON-backed component is still loading during page startup.
 const filters = document.querySelectorAll('.filter-btn');
 
 function wireProjectFilters() {
-  const comp = document.querySelector('[data-projects-group]');
-  const instance = comp && comp._projectsComponent;
-  if (!instance) return false;
+  const container = document.getElementById('project-filters');
+  if (!container) return false;
 
-  filters.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filters.forEach(f => f.classList.remove('active'));
-      btn.classList.add('active');
-      instance.setFilter(btn.getAttribute('data-filter'));
-    });
+  container.addEventListener('click', (event) => {
+    const btn = event.target.closest('.filter-btn');
+    const comp = document.querySelector('[data-projects-group]');
+    const instance = comp && comp._projectsComponent;
+    if (!btn || !instance) return;
+
+    filters.forEach(filter => filter.classList.remove('active'));
+    btn.classList.add('active');
+    instance.setFilter(btn.getAttribute('data-filter'));
   });
   return true;
 }
 
-// Try immediately; retry after includes load / component init
-if (!wireProjectFilters()) {
-  document.addEventListener('includes:loaded', () => setTimeout(wireProjectFilters, 50));
-}
+wireProjectFilters();

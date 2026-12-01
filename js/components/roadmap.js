@@ -234,7 +234,9 @@
 
       const mailBtn = document.createElement('a');
       mailBtn.className = 'bg-white text-accent-600 px-8 py-3 rounded-xl font-bold hover:bg-yellow-400 hover:text-black transition-colors flex items-center gap-2';
-      mailBtn.href = cta.email || '__CONTACT_EMAIL__';
+      mailBtn.href = cta.email && !cta.email.includes('__')
+        ? cta.email
+        : 'mailto:maheshnarasale1@gmail.com';
       const mailIcon = document.createElement('img');
       mailIcon.className = 'i8 w-5 h-5';
       mailIcon.src = 'https://img.icons8.com/3d-fluency/96/email.png';
