@@ -31,7 +31,7 @@
       external: true,
     },
     {
-      href: 'assets/resume/Mahesh-Narsale-Resume.pdf',
+      href: 'assets/Mahesh-Narsale-Resume.pdf',
       label: 'Resume',
       icon: ICONS.download,
       download: true,
