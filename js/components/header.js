@@ -34,7 +34,7 @@
       href: 'assets/Mahesh-Narsale-Resume.pdf',
       label: 'Resume',
       icon: ICONS.download,
-      download: true,
+      download: 'Mahesh-Narsale-Resume.pdf',
     },
   ];
 
@@ -48,7 +48,7 @@
       const attrs = [
         `href="${l.href}"`,
         l.external ? 'target="_blank" rel="noopener"' : '',
-        l.download ? 'download' : '',
+        l.download ? `download="${l.download}"` : '',
         withLabel ? `aria-label="${l.label}" class="site-header-icon-btn"` : `aria-label="${l.label}"`,
       ]
         .filter(Boolean)
